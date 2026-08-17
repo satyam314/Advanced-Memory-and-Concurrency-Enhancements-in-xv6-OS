@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include<stdlib.h>
+#include<unistd.h>
+#include<sys/types.h>
+#include<sys/wait.h>
+int main(int argc, char*argv[]){
+	pid_t rc=fork();
+	if(rc==0){
+        pid_t child=getpid();
+		printf("I am child: %d\n",child);
+		exit(0);
+	}
+	else if(rc>0){
+		int p=waitpid(rc, NULL,0);
+		printf("I am parent of: %d\n",rc);
+		
+	}
+	else{
+	exit(1);}
+	return 0;
+}
